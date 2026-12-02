@@ -107,6 +107,9 @@
     <string name="acerca_titulo">About EvenToGo</string>
     <string name="buscar_servicio_titulo">Search services</string>
     <string name="atras">Back</string>
+    <string name="datos">Info</string>
+    <string name="foto">Cover</string>
+    <string name="ficha_favorito">Favorite: %1$s</string>
     <string name="categoria">Category</string>
     <string name="servicio">Service</string>
     <string name="ubicacion">Location</string>

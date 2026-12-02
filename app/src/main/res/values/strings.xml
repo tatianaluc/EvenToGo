@@ -119,6 +119,9 @@
     <string name="acerca_titulo">Acerca de EvenToGo</string>
     <string name="buscar_servicio_titulo">Buscar servicio</string>
     <string name="atras">Atrás</string>
+    <string name="datos">Datos</string>
+    <string name="foto">Foto</string>
+    <string name="ficha_favorito">Favorito: %1$s</string>
     <string name="categoria">Categoría</string>
     <string name="servicio">Servicio</string>
     <string name="ubicacion">Ubicación</string>
@@ -297,4 +300,6 @@
     <string name="compartir_mensaje">Hola, te invito al evento «%1$s» (%2$s). Fecha: %3$s, de %4$s a %5$s. Lugar: %6$s. Asistentes: %7$d. Organizado con EvenToGo.</string>
     <string name="compartir_sin_eventos">Todavía no tienes eventos para compartir. Añade uno desde Mis eventos.</string>
     <string name="compartir_chooser">Compartir evento con…</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ScrollView por si al girar la pantalla no cabe todo, se puede hacer scroll
-     y no se solapa ni se corta nada -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Raíz en ConstraintLayout. Ya no hay ScrollView aquí: el scroll lo lleva FichaFragment,
+     así los botones de arriba se quedan fijos y solo se mueven los datos.
+     OJO: el padding de la raíz lo pone FichaEvento.java con los insets, por eso
+     las separaciones laterales van como margen en cada elemento -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/fichaEvento"
@@ -9,221 +11,119 @@
     android:layout_height="match_parent"
     tools:context=".FichaEvento">
 
-    <LinearLayout
-        android:layout_width="match_parent"
+    <TextView
+        android:id="@+id/txtTitulo"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:layout_marginTop="16dp"
+        android:text="@string/ficha_titulo"
+        android:textColor="@color/colorPrimaryDark"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/txtTitulo"
+    <!-- FILA 1: Atrás, Reuniones y Siguiente
+         El Space empuja a Siguiente a la esquina derecha -->
+    <LinearLayout
+        android:id="@+id/filaBotones"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="24dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtTitulo">
+
+        <Button
+            android:id="@+id/btnAtras"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:text="@string/ficha_titulo"
-            android:textColor="@color/colorPrimaryDark"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            android:text="@string/atras" />
 
-        <!-- creamos otro liner para meter y mover los botones-->
-        <!-- este linear ocupa todo el ancho del parent. Así el Space de abajo,
-             empuja al botón de siguiente a la esquina derecha sin tener
-             que usar un margen fijo -->
-        <LinearLayout
-            android:layout_width="match_parent"
+        <!-- Lista las reuniones que tiene este evento -->
+        <Button
+            android:id="@+id/btnVerReuniones"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="horizontal">
+            android:layout_marginStart="8dp"
+            android:text="@string/ver_reuniones" />
 
-            <Button
-        style="@style/Widget.Material3.Button.OutlinedButton"
-                android:id="@+id/btnAtras"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/atras" />
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
-            <!-- Lista las reuniones que tiene este evento -->
-            <Button
-                android:id="@+id/btnVerReuniones"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="@string/ver_reuniones" />
-
-            <!-- Como es un linear va todo una cosa debajo de la otra. Así que,
-             añadimos un espacio lateral entre los botones para que el de siguiente
-             este en la esquina superior deerecha -->
-            <Space
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
-
-            <Button
-                android:id="@+id/btnSig"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/siguiente" />
-
-        </LinearLayout>
-
-        <ImageView
-            android:id="@+id/imgPortadaFicha"
-            android:layout_width="match_parent"
-            android:layout_height="220dp"
-            android:layout_marginTop="16dp"
-            android:contentDescription="@string/portada_evento"
-            android:scaleType="centerCrop" />
-
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
+        <Button
+            android:id="@+id/btnSig"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="4dp">
+            android:text="@string/siguiente" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <TextView
-                    android:id="@+id/tvNombre"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    tools:text="Boda de Noemí y Pablo"/>
-
-                <TextView
-                    android:id="@+id/tvFecha"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    tools:text="Fecha: 25/09/2027" />
-
-                <TextView
-                    android:id="@+id/tvTipo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    tools:text="Tipo: Boda" />
-
-                <TextView
-                    android:id="@+id/tvCliente"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    tools:text="Cliente: Familia Ruiz"   />
-
-                <TextView
-                    android:id="@+id/tvAsistentes"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    tools:text="Asistentes: 250"  />
-
-                <TextView
-                    android:id="@+id/tvServ"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    tools:text="Servicios: 6"/>
-
-                <TextView
-                    android:id="@+id/tvDuracion"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    tools:text="Duración: 8 horas" />
-
-                <TextView
-                    android:id="@+id/tvHorario"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvLugar"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvAvs"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    tools:text="Incluye AV: Sí"   />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/complejidad"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <RatingBar
-                    android:id="@+id/rbValoracion"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:isIndicator="true"
-                    android:numStars="5"
-                    android:stepSize="0.5" />
-
-                <!-- Switch de favorito.
-                     Solo se ve si hay un usuario con sesión iniciada -->
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/swFavorito"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/favorito_switch"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <!-- Presupuesto estimado, lo rellena FichaEvento con la clase Presupuesto -->
-                <TextView
-                    android:id="@+id/tvPresupuesto"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:textSize="16sp" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
     </LinearLayout>
-</ScrollView>
+
+    <!-- FILA 2: Datos y Foto.
+         Cambian el Fragment del contenedor de abajo -->
+    <LinearLayout
+        android:id="@+id/filaFragments"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="24dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/filaBotones">
+
+        <Button
+            android:id="@+id/btnDatos"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:text="@string/datos" />
+
+        <Button
+            android:id="@+id/btnFoto"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:text="@string/foto" />
+
+    </LinearLayout>
+
+    <!-- Aquí FichaEvento escribe si el evento es favorito. Lo rellena el Java -->
+    <TextView
+        android:id="@+id/tvFavorito"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="24dp"
+        android:textColor="@color/colorPrimaryDark"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/filaFragments"
+        tools:text="Favorito: Sí" />
+
+    <!-- Contenedor donde se cargan FichaFragment y PortadaFragment desde el Java.
+    Con height a 0 ocupa el espacio que queda hasta abajo -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/contenedorFicha"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvFavorito" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
