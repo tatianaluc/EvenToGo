@@ -58,7 +58,16 @@ public class FichaFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_ficha, container, false);
+        //cargar el layout del fragmento
+       View view = inflater.inflate(R.layout.fragment_ficha, container,false);
+       //si ha recibido argumentos
+        if( getArguments() != null){
+            //obtiene id
+
+            //obtiene vista
+
+            //carga la vista
+        }
+        return view;
     }
 }
