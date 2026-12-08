@@ -7,6 +7,7 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -58,7 +59,17 @@ public class PortadaFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_portada, container, false);
+        //cargar el layout del fragmento
+        View view = inflater.inflate(R.layout.fragment_portada, container, false);
+
+        // Recogemos el Evento que le llegó a la Activity en el Intent
+        Evento evento = (Evento) requireActivity().getIntent().getSerializableExtra(Evento.EXTRA);
+
+        // En un fragment no hay findViewById, se busca dentro de su vista
+        ImageView imgPortada = view.findViewById(R.id.imgPortadaFicha);
+        // Ponemos la portada del evento
+        imgPortada.setImageResource(evento.getPortada());
+
+        return view;
     }
 }
