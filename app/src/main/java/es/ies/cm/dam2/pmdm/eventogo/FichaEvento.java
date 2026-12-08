@@ -32,8 +32,8 @@ public class FichaEvento extends AppCompatActivity {
             FragmentManager fragmentManager = getSupportFragmentManager();
             //crear la transaccion
             FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
-            //crear una instancia NUEVA del fragmento a cargar (findFragmentById solo recupera uno que ya está puesto)
-            FichaFragment fragment = new FichaFragment();
+            //crear una instancia del fragmento a cargar (findFragmentById solo recupera uno que ya está puesto)
+            FichaFragment fragment = FichaFragment.newInstance(evento);
             //Añadir el fragmento a la transacción indicando donde lo vamos a cargar: el contenedor del layout
             fragmentTransaction.replace(R.id.contenedorFicha, fragment);
             //Ejecutar trans
@@ -62,8 +62,8 @@ public class FichaEvento extends AppCompatActivity {
             FragmentManager fragmentManager = getSupportFragmentManager();
             //crear la transaccion
             FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
-            //crear una instancia NUEVA del fragmento a cargar (findFragmentById solo recupera uno que ya está puesto)
-            FichaFragment fragment = new FichaFragment();
+            //crear una instancia del fragmento a cargar (findFragmentById solo recupera uno que ya está puesto)
+            FichaFragment fragment = FichaFragment.newInstance(evento);
             //Añadir el fragmento a la transacción indicando donde lo vamos a cargar: el contenedor del layout
             fragmentTransaction.replace(R.id.contenedorFicha, fragment);
             //Ejecutar trans
@@ -77,8 +77,8 @@ public class FichaEvento extends AppCompatActivity {
             FragmentManager fragmentManager = getSupportFragmentManager();
             //crear la transaccion
             FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
-            //crear una instancia NUEVA del fragmento a cargar (findFragmentById solo recupera uno que ya está puesto)
-            PortadaFragment fragmentP = new PortadaFragment();
+            //crear una instancia del fragmento a cargar (findFragmentById solo recupera uno que ya está puesto)
+            PortadaFragment fragmentP = PortadaFragment.newInstance(evento);
             //Añadir el fragmento a la transacción indicando donde lo vamos a cargar: el contenedor del layout
             fragmentTransaction.replace(R.id.contenedorFicha, fragmentP);
             //Ejecutar trans

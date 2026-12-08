@@ -19,14 +19,8 @@ import com.google.android.material.materialswitch.MaterialSwitch;
  */
 public class FichaFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
-
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    private final static String ARG_EVENTO = "evento";
+    private Evento evento;
 
     public FichaFragment() {
         // Required empty public constructor
@@ -36,16 +30,13 @@ public class FichaFragment extends Fragment {
      * Use this factory method to create a new instance of
      * this fragment using the provided parameters.
      *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
      * @return A new instance of fragment FichaFragment.
      */
-    // TODO: Rename and change types and number of parameters
-    public static FichaFragment newInstance(String param1, String param2) {
+    public static FichaFragment newInstance(Evento evento) {
         FichaFragment fragment = new FichaFragment();
         Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
+        //evento es serializable
+        args.putSerializable(ARG_EVENTO, evento);
         fragment.setArguments(args);
         return fragment;
     }
@@ -53,9 +44,9 @@ public class FichaFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        //si ha recibido argumentos
         if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
+            evento = (Evento) getArguments().getSerializable(ARG_EVENTO);
         }
     }
 
@@ -64,15 +55,6 @@ public class FichaFragment extends Fragment {
                              Bundle savedInstanceState) {
         //cargar el layout del fragmento
        View view = inflater.inflate(R.layout.fragment_ficha, container,false);
-       //si ha recibido argumentos
-        if( getArguments() != null){
-            //obtiene id
-            //obtiene vista
-            //carga la vista
-        }
-        // Recogemos el Evento que le llegó a la Activity en el Intent.
-
-        Evento evento = (Evento) requireActivity().getIntent().getSerializableExtra(Evento.EXTRA);
 
         // En un fragment los findViewById se hacen sobre la vista del fragment
         TextView tvNombre = view.findViewById(R.id.tvNombre);
