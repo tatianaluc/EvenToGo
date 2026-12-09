@@ -1,7 +1,9 @@
 package es.ies.cm.dam2.pmdm.eventogo;
 
+import android.content.Context;
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
@@ -19,9 +21,15 @@ import com.google.android.material.materialswitch.MaterialSwitch;
  */
 public class FichaFragment extends Fragment {
 
+    //interfaz para avisar a la Activity de que el favorito ha cambiado
+    public interface CallbackFicha {
+        //true = favorito, false = no favorito.
+        void onFavoritoCambiado(boolean favorito);
+    }
+
     private final static String ARG_EVENTO = "evento";
     private Evento evento;
-
+    private CallbackFicha callback;
     public FichaFragment() {
         // Required empty public constructor
     }
@@ -118,11 +126,9 @@ public class FichaFragment extends Fragment {
         // -1 no hay usuario ni lista personal y escondemos el Switch y el texto de favorito de la Activity
         int usuarioId = requireActivity().getIntent().getIntExtra(Login.EXTRA_USUARIO_ID, -1);
         MaterialSwitch swFavorito = view.findViewById(R.id.swFavorito);
-        // Este TextView no está en el fragment, está en la Activity FichaEvento
-        TextView tvFavorito = requireActivity().findViewById(R.id.tvFavorito);
         if (usuarioId == -1) {
+            // sin usuario no hay lista personal: escondemos el switch (el texto de la Activity lo esconde ella)
             swFavorito.setVisibility(View.GONE);
-            tvFavorito.setVisibility(View.GONE);
         } else {
             EventosDB bd = new EventosDB(requireContext());
             // Guardamos la Activity en una variable, de tal amnera que, si el hilo termina
@@ -133,14 +139,16 @@ public class FichaFragment extends Fragment {
                 boolean esFavorito = bd.obtenerIdsWishlist(usuarioId).contains(evento.getId());
                 activity.runOnUiThread(() -> {
                     swFavorito.setChecked(esFavorito);
-                    // El TextView de la Activity enseña si el evento es favorito
-                    tvFavorito.setText(activity.getString(R.string.ficha_favorito,
-                            activity.getString(esFavorito ? R.string.respuesta_si : R.string.respuesta_no)));
+                    if (callback != null) {
+                        //la activity pinta el texto correcto según lo marcado
+                        callback.onFavoritoCambiado(esFavorito);
+                    }
                     // El listener se pone después del estado inicial, si no se ejecutaría solo al marcarlo
                     swFavorito.setOnCheckedChangeListener((boton, marcado) -> {
-                        // Actualizamos el TextView de la Activity al momento
-                        tvFavorito.setText(activity.getString(R.string.ficha_favorito,
-                                activity.getString(marcado ? R.string.respuesta_si : R.string.respuesta_no)));
+                        // El aviso a la Activity va aquí, en el hilo principal
+                        if (callback != null) {
+                            callback.onFavoritoCambiado(marcado);
+                        }
                         // Y guardamos el cambio en la BD en el hilo aparte
                         AppDatabase.ejecutor.execute(() -> {
                             if (marcado) {
@@ -155,5 +163,24 @@ public class FichaFragment extends Fragment {
         }
 
         return view;
+    }
+    /*
+    FichaFragment necesita un teléfono para llamar a la Activity y avisarle del favorito.
+    El teléfono es un campo de tipo CallbackFicha. Pero el fragment no sabe quién es su Activity hasta que se pega a ella,
+    y eso pasa en onAttach. Allí le damos el teléfono. Cuando se despega (onDetach), lo soltamos para no dejar una referencia colgando.
+     */
+//context es la Activity a la que se pega el fragment
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        if(context instanceof CallbackFicha){
+            callback = (CallbackFicha) context;
+        }
+    }
+
+    @Override
+    public void onDetach() {
+        super.onDetach();
+        callback = null;
     }
 }

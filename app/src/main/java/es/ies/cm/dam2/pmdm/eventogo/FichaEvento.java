@@ -2,7 +2,9 @@ package es.ies.cm.dam2.pmdm.eventogo;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.activity.EdgeToEdge;
@@ -16,7 +18,8 @@ import androidx.fragment.app.FragmentTransaction;
 // FICHA del evento
 // recibe el Evento entero (Serializable) en vez de campos sueltos.
 // La abren NuevoEvento y Coleccion.
-public class FichaEvento extends AppCompatActivity {
+public class FichaEvento extends AppCompatActivity implements FichaFragment.CallbackFicha {
+    TextView tvFavorito;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -93,10 +96,25 @@ public class FichaEvento extends AppCompatActivity {
             startActivity(i);
         });
 
+        //Text view de favoritos que usamos abajo en el metodo de la interfaz
+        tvFavorito = findViewById(R.id.tvFavorito);
+        // -1 si no hay usuario logueado, igual que en el fragment
+        int usuarioId = getIntent().getIntExtra(Login.EXTRA_USUARIO_ID, -1);
+        if (usuarioId == -1) {
+            // sin usuario no hay lista personal, así que escondemos el texto de favorito
+            tvFavorito.setVisibility(View.GONE);
+        }
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.fichaEvento), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+    }
+
+    @Override
+    public void onFavoritoCambiado(boolean favorito) {
+        //y aqui obtenemos el resultado de lo que se ha hecho con el callback en fichafragment
+       tvFavorito.setText(getString(R.string.ficha_favorito, getString(favorito ? R.string.respuesta_si : R.string.respuesta_no)));
     }
 }
