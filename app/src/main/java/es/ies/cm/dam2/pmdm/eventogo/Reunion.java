@@ -1,32 +1,25 @@
 package es.ies.cm.dam2.pmdm.eventogo;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import android.widget.EditText;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.activity.EdgeToEdge;
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class Reunion extends AppCompatActivity {
+// Pantalla de la reunión: el formulario vive en ReunionFragment y esta Activity solo lo carga
+// y, cuando el fragment avisa de que se ha guardado una reunión, actualiza el contador del evento
+public class Reunion extends AppCompatActivity implements ReunionFragment.CallbackReunion {
 
     // Clave del extra con el id del evento al que pertenece la reunión
     public static final String EXTRA_EVENTO_ID = "eventoId";
-    // Claves de lo que se guarda al girar la pantalla
-    private static final String ESTADO_MENSAJE = "mensajeConfirmacion";
-    private static final String ESTADO_INVITAR = "invitarVisible";
+
+    private int eventoId;
+    private TextView tvContadorReuniones;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,101 +27,19 @@ public class Reunion extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_reunion);
 
-        // Id del evento al que pertenece la reunión (viene de la ficha). -1 si no llega
-        int eventoId = getIntent().getIntExtra(EXTRA_EVENTO_ID, -1);
+        // Id del evento al que pertenece la reunión. -1 si no llega
+        eventoId = getIntent().getIntExtra(EXTRA_EVENTO_ID, -1);
+        tvContadorReuniones = findViewById(R.id.tvContadorReuniones);
 
-        EditText etNomCliente = findViewById(R.id.etEscribirCliente2);
-        TextView txtConf = findViewById(R.id.txtConf);
-        Button btnInvitar = findViewById(R.id.btnInvitar);
-
-        //Fecha de la reunión: calendario en un DialogFragment propio (SelectorFechaDialog)
-        EditText etFechaReu = findViewById(R.id.etFechaReu);
-        // Aquí llega la fecha cuando se acepta el calendario. Se registra en onCreate para que no se pierda al girar
-        getSupportFragmentManager().setFragmentResultListener(SelectorFechaDialog.CLAVE_FECHA_REUNION, this,
-                (clave, resultado) -> {
-                    etFechaReu.setText(resultado.getString(SelectorFechaDialog.RESULTADO_FECHA));
-                    etFechaReu.setError(null);
-                });
-        etFechaReu.setOnClickListener(v -> SelectorFechaDialog.nuevo(SelectorFechaDialog.CLAVE_FECHA_REUNION)
-                .show(getSupportFragmentManager(), "fecha_reunion"));
-
-        //ahora escoger si presencial u online y settear un color dependiendo de lo que escoja
-        RadioGroup grpLugar = findViewById(R.id.grpLugar);
-        RadioButton online = findViewById(R.id.online);
-        RadioButton ofi = findViewById(R.id.ofi);
-        grpLugar.setOnCheckedChangeListener((group, checked) -> {
-            if (checked == R.id.online) {
-                online.setTextColor(ContextCompat.getColor(this, R.color.orange));
-                ofi.setTextColor(ContextCompat.getColor(this, R.color.black));
-            }
-            if (checked == R.id.ofi) {
-                ofi.setTextColor(ContextCompat.getColor(this, R.color.red));
-                online.setTextColor(ContextCompat.getColor(this, R.color.black));
-            }
-        });
-
-        // declaramos el launcher que va a volver a esta pantalla desde confirmsr reunion
-        ActivityResultLauncher<Intent> launcher = registerForActivityResult(
-                new ActivityResultContracts.StartActivityForResult(),
-                result -> {
-                    // depndiendo de si escoge aceptar o cancelar, vuelve a esta pantalla
-                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                        String respuesta = result.getData()
-                                .getStringExtra(ConfirmarReunion.EXTRA_ASISTENCIA);
-                        String nombre = etNomCliente.getText().toString().trim();
-
-                        // Guardamos la reunión en Room (hilo aparte), conectada al evento por su id
-                        if (eventoId != -1) {
-                            String fechaReunion = etFechaReu.getText().toString().trim();
-                            String modalidad = grpLugar.getCheckedRadioButtonId() == R.id.online ? "Online" : "Oficina";
-                            ReunionEvento reunion = new ReunionEvento(eventoId, nombre, fechaReunion, modalidad, respuesta);
-                            AppDatabase.ejecutor.execute(() ->
-                                    AppDatabase.getInstance(this).reunionDao().insertar(reunion));
-                        }
-                        txtConf.setText(getString(R.string.reunion_confirmada, nombre, Textos.estado(this, respuesta)));
-                        if ("ACEPTADO".equals(respuesta)) {
-                            btnInvitar.setVisibility(View.VISIBLE);
-                        } else {
-                            btnInvitar.setVisibility(View.GONE);
-                        }
-                    }
-                });
-
-        //COmprobar los campos y botón enviar
-        Button btnConfirmar = findViewById(R.id.btnReunion);
-        btnConfirmar.setOnClickListener(v -> {
-            boolean ok = true; // si algún campo falla, pasa a false
-            if (etNomCliente.getText().toString().trim().isEmpty()) {
-                etNomCliente.setError(getString(R.string.campo_obligatorio));
-                ok = false;
-            }
-            if (etFechaReu.getText().toString().trim().isEmpty()) {
-                etFechaReu.setError(getString(R.string.escoja_fecha));
-                ok = false;
-            }
-            if (grpLugar.getCheckedRadioButtonId() == -1) {
-                TextView txtLugar = findViewById(R.id.txtLugar);
-                txtLugar.setError(getString(R.string.debe_seleccionar));
-                ok = false;
-            }
-
-            if (!ok) {
-                Toast.makeText(this, R.string.completar_campos, Toast.LENGTH_SHORT).show();
-                return;
-            }
-            // abrimos la pantalla de confirmación esperando una respuesta
-            launcher.launch(new Intent(this, ConfirmarReunion.class));
-        });
-
-        //btn Invitar a reunion
-        btnInvitar.setOnClickListener(v -> startActivity(new Intent(this, InvitacionCorreo.class)));
-
-        // l mensaje de confirmación y el botón de invitar no se guardan solos, los recuperamos
-        //al girar
-        if (savedInstanceState != null) {
-            txtConf.setText(savedInstanceState.getString(ESTADO_MENSAJE, ""));
-            btnInvitar.setVisibility(savedInstanceState.getInt(ESTADO_INVITAR, btnInvitar.getVisibility()));
+        // Solo cargamos el fragment la primera vez, al girar Android ya lo recupera solo
+        if (savedInstanceState == null) {
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.contenedorReunion, ReunionFragment.newInstance(eventoId))
+                    .commit();
         }
+
+        // Contador inicial con las reuniones que ya tiene el evento
+        actualizarContador();
 
         // ATRAS
         Button btnAtras = findViewById(R.id.btnAtras);
@@ -141,13 +52,23 @@ public class Reunion extends AppCompatActivity {
         });
     }
 
-    // Se ejecuta justo antes de que Android modifique la pantalla al girar
+    // El fragment nos avisa de que se ha guardado una reunión,  volvemos a contar
     @Override
-    protected void onSaveInstanceState(@NonNull Bundle salida) {
-        super.onSaveInstanceState(salida);
-        TextView txtConf = findViewById(R.id.txtConf);
-        Button btnInvitar = findViewById(R.id.btnInvitar);
-        salida.putString(ESTADO_MENSAJE, txtConf.getText().toString());
-        salida.putInt(ESTADO_INVITAR, btnInvitar.getVisibility());
+    public void onReunionGuardada() {
+        actualizarContador();
+    }
+
+    // Cuenta las reuniones del evento en Room (hilo aparte) y pinta el resultado en el hilo principal
+    private void actualizarContador() {
+        if (eventoId == -1) {
+            // sin evento no hay nada que contar
+            tvContadorReuniones.setVisibility(View.GONE);
+            return;
+        }
+        AppDatabase.ejecutor.execute(() -> {
+            int total = AppDatabase.getInstance(this).reunionDao().contarDe(eventoId);
+            runOnUiThread(() ->
+                    tvContadorReuniones.setText(getString(R.string.reunion_contador, total)));
+        });
     }
 }

@@ -271,4 +271,5 @@
     <string name="compartir_mensaje">Hi, you are invited to the event «%1$s» (%2$s). Date: %3$s, from %4$s to %5$s. Place: %6$s. Guests: %7$d. Organised with EvenToGo.</string>
     <string name="compartir_sin_eventos">You have no events to share yet. Add one from My events.</string>
     <string name="compartir_chooser">Share event with…</string>
+    <string name="reunion_contador">Meetings for this event: %1$d</string>
 </resources>
