@@ -300,7 +300,7 @@
     <string name="compartir_mensaje">Hola, te invito al evento «%1$s» (%2$s). Fecha: %3$s, de %4$s a %5$s. Lugar: %6$s. Asistentes: %7$d. Organizado con EvenToGo.</string>
     <string name="compartir_sin_eventos">Todavía no tienes eventos para compartir. Añade uno desde Mis eventos.</string>
     <string name="compartir_chooser">Compartir evento con…</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="reunion_contador">Reuniones de este evento: %1$d</string>
+    <!-- notificaciones -->
+    <string name="canal_nombre">Avisos de EvenToGo.</string>
 </resources>

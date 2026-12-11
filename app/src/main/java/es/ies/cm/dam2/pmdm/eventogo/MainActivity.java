@@ -1,8 +1,11 @@
 package es.ies.cm.dam2.pmdm.eventogo;
 
+import android.Manifest;
 import android.content.ClipData;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.DragEvent;
 import android.view.View;
@@ -10,7 +13,10 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -82,6 +88,22 @@ public class MainActivity extends AppCompatActivity {
             }
             return true;
         });
+
+        //creamos el canal de notificaciones al arrancar
+        NotificacionesHelper.crearCanal(this);
+        //Declaramos un launcher del permiso
+        ActivityResultLauncher<String> launcher = registerForActivityResult(new ActivityResultContracts.RequestPermission(), concedido -> {
+
+        });
+
+        // hay que pedir el permiso de notificaciones en ejecución.
+        // Solo lo pedimos si el móvil tiene a partir de Android 13 y el usuario todavía no lo ha concedido
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            // muestra y pregunta que si quiere permitir las notificaciones
+            launcher.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());

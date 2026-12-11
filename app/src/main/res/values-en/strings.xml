@@ -272,4 +272,6 @@
     <string name="compartir_sin_eventos">You have no events to share yet. Add one from My events.</string>
     <string name="compartir_chooser">Share event with…</string>
     <string name="reunion_contador">Meetings for this event: %1$d</string>
+    <!-- notifications -->
+    <string name="canal_nombre">EvenToGo Notifications.</string>
 </resources>

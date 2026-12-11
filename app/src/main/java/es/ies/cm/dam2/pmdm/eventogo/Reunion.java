@@ -11,7 +11,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-// Pantalla de la reunión: el formulario vive en ReunionFragment y esta Activity solo lo carga
+// el formulario vive en ReunionFragment y esta Activity solo lo carga
 // y, cuando el fragment avisa de que se ha guardado una reunión, actualiza el contador del evento
 public class Reunion extends AppCompatActivity implements ReunionFragment.CallbackReunion {
 
