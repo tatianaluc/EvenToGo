@@ -302,5 +302,12 @@
     <string name="compartir_chooser">Compartir evento con…</string>
     <string name="reunion_contador">Reuniones de este evento: %1$d</string>
     <!-- notificaciones -->
-    <string name="canal_nombre">Avisos de EvenToGo.</string>
+    <string name="canal_nombre">Avisos de EvenToGo</string>
+    <!-- el %1$s es el nombre del evento
+     - El % es el hueco donde empieza el nombre
+     - El 1 es el numero de argumentos
+     - $ es el separador que une el número con el tipo
+     - S es el tipop de dato, es decir, string en este caso-->
+    <string name="noti_titulo_sin_portada">Evento sin portada</string>
+    <string name="noti_texto_sin_portada">%1$s usa la imagen predeterminada</string>
 </resources>

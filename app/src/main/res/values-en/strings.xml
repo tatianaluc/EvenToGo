@@ -273,5 +273,7 @@
     <string name="compartir_chooser">Share event with…</string>
     <string name="reunion_contador">Meetings for this event: %1$d</string>
     <!-- notifications -->
-    <string name="canal_nombre">EvenToGo Notifications.</string>
+    <string name="canal_nombre">EvenToGo Notifications</string>
+    <string name="noti_titulo_sin_portada">Event without cover</string>
+    <string name="noti_texto_sin_portada">%1$s uses the cover by default</string>
 </resources>

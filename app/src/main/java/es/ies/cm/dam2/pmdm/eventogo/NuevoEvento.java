@@ -260,6 +260,12 @@ public class NuevoEvento extends AppCompatActivity {
                     // lo que toca pantallas se hace en el hilo principal
                     runOnUiThread(() -> {
                         evento.setId((int) idNuevo); // así luego se podrá editar o borrar por su id
+                        /*  Aqui va la llamada del pending intent, despues de settear el id y antes de terminar
+                        y posicionarlo. Esto es porque  el pending intent utiliza get id, asi que si lo ponemos
+                        antes, siempre será 0  */
+                        if(evento.getPortada() == R.drawable.otro){
+                            NotificacionesHelper.notificacionSinPortada(this, evento);
+                        }
                         terminar(evento, posicion);
                     });
                 });
