@@ -276,4 +276,5 @@
     <string name="canal_nombre">EvenToGo Notifications</string>
     <string name="noti_titulo_sin_portada">Event without cover</string>
     <string name="noti_texto_sin_portada">%1$s uses the cover by default</string>
+    <string name="noti_favorito_titulo">Added to the wishlist</string>
 </resources>

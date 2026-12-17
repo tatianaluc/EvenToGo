@@ -149,6 +149,13 @@ public class FichaFragment extends Fragment {
                         if (callback != null) {
                             callback.onFavoritoCambiado(marcado);
                         }
+                        /*
+                        si se marca como favorito, que se llame al metodo dentro de notificacioneshelper
+                        que se ha creado para cuando se enciende el switch de favorito
+                         */
+                        if(marcado){
+                            NotificacionesHelper.notificarFavorito(requireContext(), evento);
+                        }
                         // Y guardamos el cambio en la BD en el hilo aparte
                         AppDatabase.ejecutor.execute(() -> {
                             if (marcado) {
