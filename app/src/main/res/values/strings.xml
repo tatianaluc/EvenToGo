@@ -311,4 +311,22 @@
     <string name="noti_titulo_sin_portada">Evento sin portada</string>
     <string name="noti_texto_sin_portada">%1$s usa la imagen predeterminada</string>
     <string name="noti_favorito_titulo">Añadido a favoritos</string>
+    <!-- practica 17: busqueda en la web -->
+    <string name="web_no_en_coleccion">No está en tu colección</string>
+    <string name="web_buscar">Buscar en la web</string>
+    <string name="web_sin_resultados">No se han encontrado eventos en la web</string>
+    <string name="web_error">No se ha podido conectar. Revisa tu conexión a internet.</string>
+    <string name="web_reintentar">Reintentar</string>
+    <string name="web_atribucion">Datos: TicketFairy</string>
+    <string name="ficha_web_titulo">Evento de la web</string>
+    <string name="web_ficha_anio">Año: %1$s</string>
+    <string name="web_ficha_fecha">Fecha: %1$s (%2$s - %3$s)</string>
+    <string name="web_ficha_lugar">Lugar: %1$s</string>
+    <string name="web_ficha_pais">País: %1$s</string>
+    <string name="web_ficha_precio">Precio desde: %1$s</string>
+    <string name="web_ficha_organizador">Organiza: %1$s</string>
+    <string name="web_guardar">Guardar en mi colección</string>
+    <string name="web_guardado">Evento guardado en tu colección</string>
+    <string name="web_ya_guardado">Ese evento ya estaba en tu colección</string>
+    <string name="web_cliente_defecto" translatable="false">TicketFairy</string>
 </resources>

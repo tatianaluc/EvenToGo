@@ -277,4 +277,21 @@
     <string name="noti_titulo_sin_portada">Event without cover</string>
     <string name="noti_texto_sin_portada">%1$s uses the cover by default</string>
     <string name="noti_favorito_titulo">Added to the wishlist</string>
+    <!-- practice 17: web search -->
+    <string name="web_no_en_coleccion">It is not in your collection</string>
+    <string name="web_buscar">Search the web</string>
+    <string name="web_sin_resultados">No events found on the web</string>
+    <string name="web_error">Could not connect. Check your internet connection.</string>
+    <string name="web_reintentar">Retry</string>
+    <string name="web_atribucion">Data: TicketFairy</string>
+    <string name="ficha_web_titulo">Web event</string>
+    <string name="web_ficha_anio">Year: %1$s</string>
+    <string name="web_ficha_fecha">Date: %1$s (%2$s - %3$s)</string>
+    <string name="web_ficha_lugar">Venue: %1$s</string>
+    <string name="web_ficha_pais">Country: %1$s</string>
+    <string name="web_ficha_precio">Price from: %1$s</string>
+    <string name="web_ficha_organizador">Organized by: %1$s</string>
+    <string name="web_guardar">Save to my collection</string>
+    <string name="web_guardado">Event saved to your collection</string>
+    <string name="web_ya_guardado">That event was already in your collection</string>
 </resources>

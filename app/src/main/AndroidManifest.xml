@@ -3,6 +3,8 @@
 
     <!-- Permiso para mostrar notificaciones (obligatorio desde Android 13 / API 33) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Permiso para conectarse a internet (la búsqueda en la web) -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
@@ -72,6 +74,10 @@
             android:exported="false"
             android:label="@string/buscar_evento_titulo"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".FichaEventoWeb"
+            android:exported="false"
+            android:label="@string/ficha_web_titulo" />
         <activity
             android:name=".Login"
             android:exported="false"
