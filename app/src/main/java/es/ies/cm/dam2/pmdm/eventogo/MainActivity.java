@@ -3,18 +3,23 @@ package es.ies.cm.dam2.pmdm.eventogo;
 import android.Manifest;
 import android.content.ClipData;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.DragEvent;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Switch;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
@@ -23,6 +28,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
     private Intent intent;
+    private BateriaReceiver bateriaReceiver;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -105,10 +111,55 @@ public class MainActivity extends AppCompatActivity {
             launcher.launch(Manifest.permission.POST_NOTIFICATIONS);
         }
 
+        // lanzador para pedir el permiso de enviar SMS
+        ActivityResultLauncher<String> permisoSms = registerForActivityResult(new ActivityResultContracts.RequestPermission(), concedido -> {
+        });
+        // si todavía no tiene el permiso de SMS, se lo pedimos
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.SEND_SMS)
+                != PackageManager.PERMISSION_GRANTED) {
+            permisoSms.launch(Manifest.permission.SEND_SMS);
+        }
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        //creamos el receptor de la bateria
+        bateriaReceiver = new BateriaReceiver();
+        //registramos la accion de que nos avise cuando esta baja
+        registerReceiver(bateriaReceiver, new IntentFilter(Intent.ACTION_BATTERY_LOW));
+
+        // botón que abre el diálogo del aviso de batería
+        Button btnAvisoBateria = findViewById(R.id.btnAvisoBateria);
+        btnAvisoBateria.setOnClickListener(v -> mostrarDialogoAviso());
+    }
+
+    // Diálogo para configurar el aviso,
+    // al aceptar guarda el teléfono y el interruptor en SharedPreferences como pedido en prac 18
+    private void mostrarDialogoAviso() {
+        // el contenido del diálogo es nuestro layout
+        View vista = LayoutInflater.from(this).inflate(R.layout.dialog_aviso, null);
+        EditText etTelefono = vista.findViewById(R.id.etTelefonoAviso);
+        Switch swActivo = vista.findViewById(R.id.swAvisoActivo);
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.aviso_titulo)
+                .setView(vista)
+                // Aceptar, abrimos las preferencias y guardamos
+                .setPositiveButton(android.R.string.ok, (dialogo, boton) -> {
+                    getSharedPreferences(BateriaReceiver.PREFS, MODE_PRIVATE).edit()
+                            .putString(BateriaReceiver.CLAVE_TELEFONO, etTelefono.getText().toString().trim())
+                            .putBoolean(BateriaReceiver.CLAVE_ACTIVO, swActivo.isChecked())
+                            .apply();
+                })
+                .show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        //quitamos el receptor de la accion para que no se quede esperando
+        unregisterReceiver(bateriaReceiver);
     }
 }

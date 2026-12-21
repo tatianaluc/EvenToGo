@@ -2,10 +2,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Permiso para mostrar notificaciones (obligatorio desde Android 13 / API 33) -->
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Permiso para conectarse a internet (la búsqueda en la web) -->
     <uses-permission android:name="android.permission.INTERNET" />
-
+    <!-- permiso para enviar SMS-->
+    <uses-permission android:name="android.permission.SEND_SMS" />
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"

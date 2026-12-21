@@ -277,7 +277,7 @@
     <string name="noti_titulo_sin_portada">Event without cover</string>
     <string name="noti_texto_sin_portada">%1$s uses the cover by default</string>
     <string name="noti_favorito_titulo">Added to the wishlist</string>
-    <!-- practice 17: web search -->
+    <!-- web search -->
     <string name="web_no_en_coleccion">It is not in your collection</string>
     <string name="web_buscar">Search the web</string>
     <string name="web_sin_resultados">No events found on the web</string>
@@ -294,4 +294,13 @@
     <string name="web_guardar">Save to my collection</string>
     <string name="web_guardado">Event saved to your collection</string>
     <string name="web_ya_guardado">That event was already in your collection</string>
+    <!-- Battery level and sms -->
+    <string name="nivel_bateria">Low bettery: %1$d</string>
+    <string name="sms_bateria">Low battery: charge your phone before the event</string>
+    <string name="sms_enviado">SMS sent</string>
+    <string name="sms_no_enviado">SMS not sent, re-try</string>
+    <!-- practice 18: battery warning -->
+    <string name="aviso_titulo">Low battery warning</string>
+    <string name="aviso_hint_telefono">Warning phone number</string>
+    <string name="aviso_activar">Send an SMS when the battery is low</string>
 </resources>

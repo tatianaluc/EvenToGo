@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contenido del diálogo del aviso de batería: teléfono + interruptor -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <EditText
+        android:id="@+id/etTelefonoAviso"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/aviso_hint_telefono"
+        android:inputType="phone" />
+
+    <Switch
+        android:id="@+id/swAvisoActivo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/aviso_activar" />
+
+</LinearLayout>
